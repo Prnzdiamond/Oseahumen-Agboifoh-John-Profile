@@ -460,7 +460,7 @@ useHead({
     { property: 'og:description', content: homeDescription },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: siteUrl },
-    { property: 'og:image', content: () => ownerStore.owner?.avatar || `${siteUrl}/preview.jpg` },
+    { property: 'og:image', content: `${siteUrl}/og.jpg` },
   ]
 })
 
