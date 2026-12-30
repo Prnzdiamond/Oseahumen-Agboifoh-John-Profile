@@ -20,7 +20,7 @@ const isOwnerLoaded = ref(false)
 const siteUrl = 'https://oseahumen-agboifoh-john.vercel.app'
 const defaultTitle = 'Oseahumen Agboifoh John – Full-stack Developer'
 const defaultDescription = 'Full-stack web developer (Laravel, FastAPI, Vue, React) based in Nigeria. I build clean, scalable web apps.'
-const defaultImage = 'https://oseahumen-agboifoh-john.vercel.app/preview.jpg'
+const defaultImage = 'https://oseahumen-agboifoh-john.vercel.app/og.jpg'
 
 // Computed values for dynamic content
 const owner = computed(() => ownerStore.owner)
@@ -35,10 +35,9 @@ const dynamicDescription = computed(() => {
   return owner.value.bio.slice(0, 160) // SEO optimal length
 })
 
-const dynamicImage = computed(() => {
-  if (!isOwnerLoaded.value || !owner.value?.avatar) return defaultImage
-  return owner.value.avatar
-})
+// One fixed 1200x630 card for link previews: chat apps often fail on the large
+// portrait avatar file served by the API.
+const dynamicImage = defaultImage
 
 const keywords = computed(() => {
   if (!isOwnerLoaded.value || !owner.value?.tech_stack) {

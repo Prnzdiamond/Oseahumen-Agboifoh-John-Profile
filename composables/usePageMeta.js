@@ -19,7 +19,7 @@ export const usePageMeta = () => {
     }) => {
         const fullTitle = title.includes('–') ? title : `${title} – Oseahumen Agboifoh John`
         const fullUrl   = url.startsWith('http') ? url : `${siteUrl}${url}`
-        const fullImage = image?.startsWith('http') ? image : `${siteUrl}${image || '/preview.jpg'}`
+        const fullImage = image?.startsWith('http') ? image : `${siteUrl}${image || '/og.jpg'}`
 
         useHead({
             title: fullTitle,
@@ -70,7 +70,6 @@ export const useAboutPageMeta = (ownerData) => {
         title:       'About Me',
         description: ownerData?.bio || 'Learn more about my journey as a full-stack developer, skills in Laravel, FastAPI, Vue, React, and my passion for creating exceptional web experiences.',
         url:         '/about',
-        image:       ownerData?.avatar,
         keywords:    ['about', 'full-stack developer', 'Laravel', 'Vue.js', 'React', 'FastAPI', 'web development', 'Nigeria developer'],
     })
 }
